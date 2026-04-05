@@ -1,0 +1,29 @@
+services:
+  warehouse:
+    image: postgres:9.11
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_HOST: ${POSTGRES_HOST}
+    volumes:
+      - ./DB_Data:/var/lib/postgresql/data
+
+  warehouseui:
+    image: dpage/pgadmin4
+    ports:
+      - "8080:80"
+    environment:
+      - PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL}
+      - PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+    volumes:
+      - ./DB-UI:/var/lib/pgadmin
+    
+  scheduler:
+    image: mageai/mageai
+    ports:
+      - "6789:6789"
+    volumes:
+      - ./scheduler:/home/src
+    command: app run_app sh mage start scheduler
